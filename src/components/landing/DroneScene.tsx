@@ -124,6 +124,7 @@ export function Drone({ className = "" }: { className?: string }) {
 }
 
 export function SurveyMap({ className = "" }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
   return (
     <svg
       className={className}
@@ -133,32 +134,32 @@ export function SurveyMap({ className = "" }: { className?: string }) {
     >
       <defs>
         <pattern
-          id="survey-grid"
+          id={`${id}-survey-grid`}
           width="44"
           height="44"
           patternUnits="userSpaceOnUse"
         >
-          <path d="M44 0H0v44" stroke="#294458" strokeWidth=".6" />
+          <path d="M44 0H0v44" stroke="#c6d2df" strokeWidth=".6" />
         </pattern>
-        <linearGradient id="survey-road">
-          <stop stopColor="#142637" />
-          <stop offset="1" stopColor="#263e4c" />
+        <linearGradient id={`${id}-survey-road`}>
+          <stop stopColor="#d7e0e9" />
+          <stop offset="1" stopColor="#bfcdd9" />
         </linearGradient>
       </defs>
-      <rect width="1000" height="700" fill="#0a1420" />
-      <rect width="1000" height="700" fill="url(#survey-grid)" opacity=".5" />
+      <rect width="1000" height="700" fill="#f1f5f8" />
+      <rect width="1000" height="700" fill={`url(#${id}-survey-grid)`} opacity=".5" />
       {Array.from({ length: 14 }, (_, i) => (
         <path
           key={i}
           d={`M${-220 + i * 45} 700C${50 + i * 22} 510 ${-60 + i * 43} 430 ${170 + i * 30} 320S${430 + i * 40} 200 ${480 + i * 40} -40`}
-          stroke="#34505b"
+          stroke="#b3c4d2"
           strokeOpacity=".22"
         />
       ))}
       <g
         transform="rotate(-28 550 350)"
-        fill="#152631"
-        stroke="#243c47"
+        fill="#e1e9ef"
+        stroke="#c9d5df"
         strokeWidth="1"
       >
         {Array.from({ length: 35 }, (_, i) => (
@@ -171,43 +172,43 @@ export function SurveyMap({ className = "" }: { className?: string }) {
             rx="3"
           />
         ))}
-        <path d="M100 375H920" stroke="#3a515e" strokeWidth="34" />
-        <path d="M500 20V690" stroke="#304955" strokeWidth="24" />
+        <path d="M100 375H920" stroke="#ccd7e0" strokeWidth="34" />
+        <path d="M500 20V690" stroke="#c6d3dd" strokeWidth="24" />
         <path
           d="M100 375H920"
-          stroke="#879590"
+          stroke="#ffffff"
           strokeOpacity=".5"
           strokeDasharray="16 16"
         />
       </g>
       <path
         d="M20 630C210 560 210 475 435 424S720 315 1000 170"
-        stroke="#08121d"
+        stroke="#e5ebf0"
         strokeWidth="74"
       />
       <path
         d="M20 630C210 560 210 475 435 424S720 315 1000 170"
-        stroke="url(#survey-road)"
+        stroke={`url(#${id}-survey-road)`}
         strokeWidth="60"
       />
       <path
         d="M20 630C210 560 210 475 435 424S720 315 1000 170"
-        stroke="#758183"
+        stroke="#ffffff"
         strokeWidth="1.2"
         strokeDasharray="16 16"
       />
       <path
         d="M190 551C300 462 430 457 526 413S722 332 868 249"
-        stroke="#38bdf8"
+        stroke="#2b5f86"
         strokeWidth="2"
         strokeDasharray="5 9"
       />
-      <g stroke="#38bdf8">
-        <circle cx="526" cy="413" r="7" fill="#0d2939" />
+      <g stroke="#2b5f86">
+        <circle cx="526" cy="413" r="7" fill="#ffffff" />
         <circle cx="526" cy="413" r="23" opacity=".4" />
         <path d="M493 393v-12h12m42 0h12v12m0 40v12h-12m-42 0h-12v-12" />
       </g>
-      <g fill="#6c8a9b" fontFamily="monospace" fontSize="10">
+      <g fill="#526c81" fontFamily="monospace" fontSize="10">
         <text x="751" y="554">
           INSPECTION ROUTE / CONCEPT
         </text>
@@ -237,8 +238,8 @@ export function HeroScene() {
         <span className="note-line" />
       </div>
       <div className="scene-caption">
-        <span>01 / AIR-TO-INSIGHT</span>
-        <span>HUMAN-SUPERVISED. PURPOSE-BUILT.</span>
+        <span>UAV INSPECTION CONCEPT</span>
+        <span>HUMAN-SUPERVISED FLIGHT</span>
       </div>
     </div>
   );

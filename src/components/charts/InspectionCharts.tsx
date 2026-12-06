@@ -14,12 +14,12 @@ import {
 } from "recharts";
 import { groupRecords, formatDate } from "../../lib/inspectionData";
 import type { InspectionRecord } from "../../types/inspection";
-const palette = ["#38bdf8", "#818cf8", "#34d399"];
+const palette = ["#245b82", "#6e54a3", "#147d59"];
 const tooltip = {
-  background: "#151f30",
-  border: "1px solid #34445b",
+  background: "#ffffff",
+  border: "1px solid #d5dee8",
   borderRadius: "8px",
-  color: "#f8fafc",
+  color: "#172b47",
   fontSize: "12px",
 };
 
@@ -58,10 +58,10 @@ export default function InspectionCharts({
     ...d,
     color:
       d.name === "High"
-        ? "#fb7185"
-        : d.name === "Medium"
-          ? "#fbbf24"
-          : "#34d399",
+        ? "#b4233a"
+        : d.name === "Moderate"
+          ? "#996318"
+          : "#147d59",
   }));
   const status = groupRecords(records, "status");
   const daily = Object.entries(
@@ -99,25 +99,21 @@ export default function InspectionCharts({
           >
             <CartesianGrid
               vertical={false}
-              stroke="#253247"
+              stroke="#dce3eb"
               strokeDasharray="3 4"
             />
             <XAxis
               dataKey="name"
-              tick={{ fill: "#94a3b8", fontSize: 10 }}
+              tick={{ fill: "#526175", fontSize: 12 }}
               tickFormatter={(v) =>
-                v === "Surface deterioration"
-                  ? "Surface wear"
-                  : v === "Pavement crack"
-                    ? "Cracks"
-                    : v
+                v === "Pavement crack" ? "Cracks" : v
               }
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fill: "#94a3b8", fontSize: 10 }}
+              tick={{ fill: "#526175", fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
@@ -186,24 +182,24 @@ export default function InspectionCharts({
               >
                 <defs>
                   <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop stopColor="#38bdf8" stopOpacity={0.3} />
-                    <stop offset="1" stopColor="#38bdf8" stopOpacity={0} />
+                    <stop stopColor="#245b82" stopOpacity={0.3} />
+                    <stop offset="1" stopColor="#245b82" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   vertical={false}
-                  stroke="#253247"
+                  stroke="#dce3eb"
                   strokeDasharray="3 4"
                 />
                 <XAxis
                   dataKey="name"
-                  tick={{ fill: "#94a3b8", fontSize: 10 }}
+                  tick={{ fill: "#526175", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fill: "#94a3b8", fontSize: 10 }}
+                  tick={{ fill: "#526175", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -212,7 +208,7 @@ export default function InspectionCharts({
                   type="monotone"
                   dataKey="value"
                   name="Example findings"
-                  stroke="#38bdf8"
+                  stroke="#245b82"
                   fill="url(#chart-fill)"
                   strokeWidth={2}
                   isAnimationActive={false}
@@ -233,13 +229,13 @@ export default function InspectionCharts({
               >
                 <CartesianGrid
                   horizontal={false}
-                  stroke="#253247"
+                  stroke="#dce3eb"
                   strokeDasharray="3 4"
                 />
                 <XAxis
                   type="number"
                   allowDecimals={false}
-                  tick={{ fill: "#94a3b8", fontSize: 10 }}
+                  tick={{ fill: "#526175", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -247,7 +243,7 @@ export default function InspectionCharts({
                   type="category"
                   width={90}
                   dataKey="name"
-                  tick={{ fill: "#94a3b8", fontSize: 11 }}
+                  tick={{ fill: "#526175", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -258,7 +254,7 @@ export default function InspectionCharts({
                 <Bar
                   dataKey="value"
                   name="Example records"
-                  fill="#818cf8"
+                  fill="#6e54a3"
                   radius={[0, 4, 4, 0]}
                   maxBarSize={25}
                   isAnimationActive={false}

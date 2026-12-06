@@ -248,7 +248,6 @@ export default function Dashboard({ view }: { view: string }) {
                         <option value="All">All defect types</option>
                         <option>Pothole</option>
                         <option>Pavement crack</option>
-                        <option>Surface deterioration</option>
                       </select>
                     </label>
                     <label>
@@ -262,7 +261,7 @@ export default function Dashboard({ view }: { view: string }) {
                       >
                         <option value="All">All severities</option>
                         <option>Low</option>
-                        <option>Medium</option>
+                        <option>Moderate</option>
                         <option>High</option>
                       </select>
                     </label>
@@ -461,13 +460,7 @@ export default function Dashboard({ view }: { view: string }) {
                       <p>
                         The current selection contains {metrics.total} example
                         findings: {metrics.potholes} potholes, {metrics.cracks}{" "}
-                        pavement cracks, and{" "}
-                        {
-                          filtered.filter(
-                            (r) => r.type === "Surface deterioration",
-                          ).length
-                        }{" "}
-                        surface deterioration examples. {metrics.high} findings
+                        pavement cracks. {metrics.high} findings
                         have illustrative high severity;{" "}
                         {filtered.filter((r) => r.status === "Reviewed").length}{" "}
                         are marked reviewed.

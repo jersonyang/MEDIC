@@ -27,7 +27,7 @@ test("metrics and all chart groups agree with the same dataset", () => {
   assert.deepEqual(summarize(demoInspections), {
     total: 12,
     potholes: 4,
-    cracks: 5,
+    cracks: 8,
     high: 4,
   });
   for (const key of ["type", "severity", "status"] as const)
@@ -52,7 +52,7 @@ test("search, type, severity, and status filters compose correctly", () => {
       ...emptyFilters,
       search: "  pAvEmEnT cRaCk  ",
     }).length,
-    5,
+    8,
   );
   assert.equal(
     filterRecords(demoInspections, {

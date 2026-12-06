@@ -26,7 +26,7 @@ const examples: [
   ],
   [
     "Pavement crack",
-    "Medium",
+    "Moderate",
     "In review",
     "Example route A · segment 02",
     40.7452,
@@ -34,7 +34,7 @@ const examples: [
     0.87,
   ],
   [
-    "Surface deterioration",
+    "Pavement crack",
     "Low",
     "Reviewed",
     "Example route B · segment 01",
@@ -44,7 +44,7 @@ const examples: [
   ],
   [
     "Pothole",
-    "Medium",
+    "Moderate",
     "Reviewed",
     "Example route A · segment 03",
     40.7435,
@@ -79,8 +79,8 @@ const examples: [
     0.96,
   ],
   [
-    "Surface deterioration",
-    "Medium",
+    "Pavement crack",
+    "Moderate",
     "Unreviewed",
     "Example route B · segment 03",
     40.7422,
@@ -89,7 +89,7 @@ const examples: [
   ],
   [
     "Pavement crack",
-    "Medium",
+    "Moderate",
     "Reviewed",
     "Example route C · segment 03",
     40.7482,
@@ -106,7 +106,7 @@ const examples: [
     0.84,
   ],
   [
-    "Surface deterioration",
+    "Pavement crack",
     "High",
     "In review",
     "Example route D · segment 02",

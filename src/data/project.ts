@@ -2,7 +2,9 @@ export const project = {
   name: "MEDIC",
   fullName: "Monitoring and Early Detection Infrastructure Crafter",
   university: "Stevens Institute of Technology",
-  repositoryUrl: "https://github.com/sgeorge5/MEDIC_website",
+  repositoryUrl: "https://github.com/jersonyang/MEDIC",
+  detectionRepositoryUrl: "https://github.com/marvinmody/M.E.D.I.C",
+  academicYear: "2026–2027",
   diagrams: [] as { title: string; file: string }[], // Store confirmed diagrams in public/diagrams/.
 };
 export const workflow = [
@@ -25,15 +27,15 @@ export const workflow = [
   {
     title: "Detect roadway defects",
     short: "Find the details",
-    text: "OpenCV preprocesses images. A trained YOLO model is intended to predict bounding boxes and supported defect classes together.",
-    tech: "OpenCV · YOLO · AI HAT+",
+    text: "The Python pipeline checks image quality, then uses a trained YOLOv8n model to find potholes and cracks. OpenCV provides a baseline fallback when trained weights are unavailable.",
+    tech: "Image quality · YOLOv8n · OpenCV fallback",
     input: "Preprocessed roadway imagery",
-    output: "Example boxes, classes + confidence",
+    output: "Candidate boxes, classes + confidence",
   },
   {
     title: "Record and evaluate",
     short: "Add the context",
-    text: "Image evidence, timestamps, and UAV position are associated with each finding. Severity estimates need calibrated measurements and validation.",
+    text: "The software associates detections with timestamps and available position data. Measurements use camera geometry and altitude; missing inputs are flagged for review. Severity thresholds still require validation.",
     tech: "GPS association · Severity rules",
     input: "Detections + position records",
     output: "Geographic inspection records",
@@ -41,8 +43,8 @@ export const workflow = [
   {
     title: "Review inspection results",
     short: "Inform the next step",
-    text: "Records are stored locally, with cloud synchronization planned. Municipal users would review findings and prepare inspection reports.",
-    tech: "Local storage · Dashboard · Reporting",
+    text: "The Python application stores records in SQLite, supports remote synchronization, and provides operator review and report exports. The public website demonstrates review with sample data.",
+    tech: "SQLite · Flask dashboard · Reports",
     input: "Stored inspection records",
     output: "Reviewed findings + inspection reports",
   },
@@ -66,12 +68,12 @@ export const architecture = [
   {
     name: "YOLO Detection",
     detail:
-      "The proposed trained YOLO model predicts bounding boxes, defect classes, and detection confidence from processed images.",
+      "The Python implementation uses YOLOv8n and predicts bounding boxes, defect classes, and detection confidence. It reports potholes and cracks, with an OpenCV fallback when weights cannot be loaded.",
   },
   {
     name: "Classification and Severity",
     detail:
-      "Class labels describe the defect. Separate measurement rules estimate severity. Model confidence expresses prediction certainty, not physical severity.",
+      "Class labels describe the defect. Measurement rules use camera geometry and altitude to estimate severity; missing information is flagged. Thresholds are proposed and need field validation. Confidence is separate from severity.",
   },
   {
     name: "GPS Association",
@@ -86,16 +88,16 @@ export const architecture = [
   {
     name: "Local Storage",
     detail:
-      "Inspection records are intended to persist onboard before synchronization. Storage behavior and recovery require implementation and validation.",
+      "The Python application implements local SQLite storage and queued synchronization. Onboard operation still requires validation on the flight hardware.",
   },
   {
     name: "Cloud Synchronization",
     detail:
-      "A planned synchronization layer transfers stored records when connectivity is available. No cloud backend is connected to this website.",
+      "The Python application includes queued remote synchronization with checksums and retry handling. No cloud backend is connected to this website; production deployment and field validation remain separate work.",
   },
   {
     name: "Municipal Dashboard",
     detail:
-      "A planned review and reporting interface supports municipal maintenance decisions. This website demonstrates the interface with synthetic data only.",
+      "The Flask application provides photo analysis, operator review, reports, and geographic exports. This public website has a separate review demo with synthetic data only.",
   },
 ];

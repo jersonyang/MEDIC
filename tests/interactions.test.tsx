@@ -93,6 +93,8 @@ const { default: Dashboard } = await import("../src/pages/Dashboard");
 const { default: Home } = await import("../src/pages/Home");
 const { default: DetectionPreview } =
   await import("../src/components/landing/DetectionPreview");
+const { default: SoftwarePreview } =
+  await import("../src/components/landing/SoftwarePreview");
 const { default: Architecture } =
   await import("../src/components/architecture/Architecture");
 const { default: RecordTable } =
@@ -181,7 +183,7 @@ test("table sorting changes row order and selecting a record exposes its ID", ()
 test("map markers open the same record detail and preserve selected location", async () => {
   render(createElement(Dashboard, { view: "map" }));
   const marker = await screen.findByRole("button", {
-    name: "Open DEMO-002, Pavement crack, Medium severity",
+    name: "Open DEMO-002, Pavement crack, Moderate severity",
   });
   fireEvent.click(marker);
   const drawer = screen.getByRole("dialog", { name: "Example defect details" });
@@ -203,7 +205,7 @@ test("a failed map tile enables interactive local fallback markers", async () =>
   fireEvent.error(tile);
   assert.ok(await screen.findByText(/Tiles unavailable/));
   const fallback = document.querySelector(".map-fallback")!;
-  fireEvent.click(within(fallback as HTMLElement).getByRole("button", { name: "Open DEMO-003, Surface deterioration, Low severity" }));
+  fireEvent.click(within(fallback as HTMLElement).getByRole("button", { name: "Open DEMO-003, Pavement crack, Low severity" }));
   assert.ok(within(screen.getByRole("dialog", { name: "Example defect details" })).getByText("DEMO-003"));
   cleanup();
 });
@@ -243,7 +245,7 @@ test("all four analytics charts describe the shared data and empty filters are h
   assert.ok(screen.getByRole("heading", { name: "Review status" }));
   assert.ok(
     screen.getByRole("img", {
-      name: "Pothole: 4; Pavement crack: 5; Surface deterioration: 3",
+      name: "Pothole: 4; Pavement crack: 8",
     }),
   );
   fireEvent.change(
@@ -329,5 +331,22 @@ test("public navigation, workflow keyboard tabs, mobile menu, and anchor targets
     document.querySelector(".mobile-nav-dialog")?.hasAttribute("open"),
     false,
   );
+  cleanup();
+});
+
+test("recorded software previews switch, enlarge, close, and separate the interactive illustration", () => {
+  render(createElement(SoftwarePreview));
+  assert.ok(screen.getByRole("heading", { name: "From road photos to reviewable findings." }));
+  assert.ok(screen.getByText(/earlier rdd2022-yolov8n-v3/, { selector: "figcaption" }));
+  assert.equal(document.querySelectorAll(".detection-box").length, 0);
+  fireEvent.click(screen.getByRole("button", { name: "Simulated mission" }));
+  assert.ok(screen.getByRole("heading", { name: "Follow a simulated inspection mission." }));
+  fireEvent.click(screen.getByRole("button", { name: "Enlarge simulated mission screenshot" }));
+  assert.ok(screen.getByRole("dialog", { name: "Simulated mission — recorded screenshot" }).hasAttribute("open"));
+  fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
+  assert.equal(document.querySelector(".software-dialog")?.hasAttribute("open"), false);
+  fireEvent.click(screen.getByRole("button", { name: "Interactive illustration" }));
+  assert.equal(document.querySelectorAll(".detection-box").length, 3);
+  assert.ok(screen.getByText(/Illustrative detection preview/));
   cleanup();
 });

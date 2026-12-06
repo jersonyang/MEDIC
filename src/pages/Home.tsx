@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronRight,
   Cpu,
   Crosshair,
   Database,
@@ -15,22 +13,20 @@ import {
   ScanLine,
   ShieldCheck,
   Waypoints,
-  X,
 } from "lucide-react";
 import {
   Logo,
   Eyebrow,
   SectionTitle,
   Reveal,
-  ArrowLink,
   Dialog,
 } from "../components/ui/Primitives";
 import { Drone, HeroScene, SurveyMap } from "../components/landing/DroneScene";
-import DetectionPreview from "../components/landing/DetectionPreview";
+import SoftwarePreview from "../components/landing/SoftwarePreview";
 import Architecture from "../components/architecture/Architecture";
 import { project, workflow } from "../data/project";
 import { progress } from "../data/progress";
-import { team } from "../data/team";
+import { team, advisors } from "../data/team";
 import { demoInspections } from "../data/demoInspections";
 import { asset, summarize } from "../lib/inspectionData";
 
@@ -39,8 +35,9 @@ const nav = [
   ["About", "about"],
   ["Technology", "technology"],
   ["How It Works", "workflow"],
-  ["Progress", "progress"],
+  ["Demo", "detection"],
   ["Team", "team"],
+  ["Sponsors", "sponsors"],
 ];
 const tech = [
   {
@@ -55,15 +52,15 @@ const tech = [
     title: "From pixels\nto possible defects.",
     label: "COMPUTER VISION & YOLO",
     icon: ScanLine,
-    text: "OpenCV prepares roadway imagery for a trained YOLO model. The proposed model predicts defect bounding boxes and class labels together, with confidence scores for each prediction.",
-    tags: ["OpenCV preprocessing", "YOLO inference", "Bounding boxes"],
+    text: "The Python pipeline checks image quality and runs YOLOv8n to find potholes and cracks. Each candidate carries a confidence score; an OpenCV baseline is available when trained weights are missing.",
+    tags: ["Image quality checks", "YOLOv8n", "Human review"],
     visual: "vision",
   },
   {
     title: "Understand the finding.\nEvaluate the severity.",
     label: "DEFECT SEVERITY ASSESSMENT",
     icon: Layers3,
-    text: "Separate measurement rules are proposed to classify severity as low, medium, or high. These estimates require calibration and validation. A high detection confidence does not mean a severe defect.",
+    text: "The software estimates severity from physical measurements when camera and altitude information is available. Missing inputs are flagged for review. Thresholds require field validation; confidence does not measure physical severity.",
     tags: [
       "Defect measurements",
       "Calibration required",
@@ -91,8 +88,8 @@ const tech = [
     title: "From a local record\nto a clearer picture.",
     label: "STORAGE & REPORTING",
     icon: Database,
-    text: "Inspection records are intended to persist locally, then synchronize with a cloud database when connectivity is available. A municipal dashboard and inspection reports complete the planned review workflow.",
-    tags: ["Local persistence", "Planned cloud sync", "Inspection reports"],
+    text: "The Python application stores findings in SQLite, queues remote synchronization, and supports operator review and report exports through a Flask dashboard. Flight-hardware integration is the next step.",
+    tags: ["SQLite storage", "Queued synchronization", "Flask dashboard"],
     visual: "storage",
   },
 ];
@@ -151,8 +148,8 @@ function TechVisual({ type }: { type: string }) {
             Low
           </span>
           <span>
-            <i className="medium" />
-            Medium
+            <i className="moderate" />
+            Moderate
           </span>
           <span>
             <i className="high" />
@@ -181,7 +178,7 @@ function TechVisual({ type }: { type: string }) {
     <div className="storage-visual">
       {[
         { title: "Onboard", sub: "Local inspection records", Icon: Database },
-        { title: "Synchronize", sub: "Planned cloud database", Icon: Radio },
+        { title: "Synchronize", sub: "Queued remote transfer", Icon: Radio },
         { title: "Review", sub: "Municipal reporting", Icon: Layers3 },
       ].map(({ title, sub, Icon }, i) => (
         <div key={title}>
@@ -226,7 +223,7 @@ export default function Home() {
           </nav>
           <a className="button nav-cta" href="#/dashboard/overview">
             Explore Dashboard
-            <ArrowUpRight size={15} />
+            
           </a>
           <button
             className="icon-button mobile-menu-button"
@@ -247,12 +244,12 @@ export default function Home() {
           {nav.map(([label, id]) => (
             <a href={`#${id}`} key={id} onClick={() => setMenu(false)}>
               {label}
-              <ArrowUpRight size={20} />
+              
             </a>
           ))}
           <a href="#/dashboard/overview" onClick={() => setMenu(false)}>
             Explore Dashboard
-            <ArrowUpRight size={20} />
+            
           </a>
         </nav>
       </Dialog>
@@ -262,39 +259,31 @@ export default function Home() {
           <div className="container hero-content">
             <Reveal>
               <div className="project-badge">
-                <span className="status-dot" /> ENGINEERING A BETTER PERSPECTIVE{" "}
-                <ChevronRight size={13} />
+                <span className="status-dot" /> STEVENS SENIOR DESIGN · 2026–2027
               </div>
-              <Eyebrow>SENIOR DESIGN PROJECT / ROADWAY INTELLIGENCE</Eyebrow>
+              <Eyebrow>MONITORING OUR INFRASTRUCTURE</Eyebrow>
               <h1>
-                A Smarter Way
+                A clearer view.
                 <br />
-                to Inspect
-                <br />
-                <span>Our Roads.</span>
+                <span>Safer roads ahead.</span>
               </h1>
               <p>
-                MEDIC is a semi-autonomous UAV inspection system designed to
-                identify roadway defects, record their locations, and help
-                municipalities make informed maintenance decisions.
+                We’re building a UAV inspection system that brings computer vision
+                to roadway maintenance—helping communities find defects,
+                understand their condition, and plan the next repair.
               </p>
               <div className="hero-buttons">
                 <a href="#about" className="button primary">
                   Explore the Project
-                  <ArrowRight size={17} />
+                  
                 </a>
-                <a href="#/dashboard/overview" className="button secondary">
-                  View Dashboard Demo
-                  <ArrowUpRight size={17} />
+                <a href="#detection" className="button secondary">
+                  See the Detection Demo
+                  
                 </a>
               </div>
-              <div className="hero-support">
-                UAV Technology
-                <span />
-                Computer Vision
-                <span />
-                Infrastructure Monitoring
-              </div>
+              <p className="hero-full-name">{project.fullName}</p>
+              <a className="hero-sponsor" href="#sponsors">Supported by <strong>L3Harris</strong> and Stevens ECE</a>
             </Reveal>
           </div>
           <div className="hero-bottom container">
@@ -375,7 +364,7 @@ export default function Home() {
                   A senior design project in development.
                   <br />
                   <strong>
-                    Proposed capabilities. No unverified performance claims.
+                    Software prototyping underway. Field validation ahead.
                   </strong>
                 </span>
               </div>
@@ -541,6 +530,7 @@ export default function Home() {
               </p>
             </div>
           </Reveal>
+          <div className="technology-grid">
           {tech.map((t, i) => (
             <Reveal
               key={t.label}
@@ -571,6 +561,7 @@ export default function Home() {
               </div>
             </Reveal>
           ))}
+          </div>
         </section>
 
         <section id="detection" className="section detection-section">
@@ -582,7 +573,7 @@ export default function Home() {
                   number="04"
                   title={
                     <>
-                      See the concept.
+                      See the software.
                       <br />
                       <span className="muted-heading">
                         Explore the details.
@@ -591,12 +582,12 @@ export default function Home() {
                   }
                 />
                 <p>
-                  Explore example bounding boxes, labels, and confidence values
-                  on an original synthetic roadway illustration.
+                  Explore recorded examples from our detection software, then try
+                  the interactive illustration to understand detection overlays.
                 </p>
               </div>
             </Reveal>
-            <DetectionPreview />
+            <SoftwarePreview />
           </div>
         </section>
 
@@ -617,7 +608,7 @@ export default function Home() {
             </p>
             <a href="#/dashboard/overview" className="button primary">
               Open Dashboard Demo
-              <ArrowUpRight size={17} />
+              
             </a>
             <span className="fine-print">
               Synthetic demonstration data. No live UAV connection.
@@ -668,7 +659,7 @@ export default function Home() {
                       style={{
                         left: `${12 + ((record.longitude + 74.035) / .011) * 74}%`,
                         top: `${15 + ((40.750 - record.latitude) / .011) * 65}%`,
-                        background: record.severity === "High" ? "#fb7185" : record.severity === "Medium" ? "#fbbf24" : "#34d399",
+                        background: record.severity === "High" ? "#b4233a" : record.severity === "Moderate" ? "#996318" : "#147d59",
                       }}
                     />
                   ))}
@@ -720,8 +711,8 @@ export default function Home() {
                 }
               />
               <p>
-                Our planned development path. Stage completion has not been
-                verified; the roadmap describes intended work.
+                Software capabilities are documented in our detection repository.
+                Hardware integration and real-world validation are still ahead.
               </p>
             </div>
           </Reveal>
@@ -757,27 +748,51 @@ export default function Home() {
                 <p>
                   A senior design project at the intersection of flight, vision,
                   and infrastructure.
-                  <span className="editable-note">
-                    Editable sample roles below. Team names and assignments are
-                    awaiting confirmation.
-                  </span>
+
                 </p>
               </div>
             </Reveal>
             <div className="team-grid">
-              {team.map((member, i) => (
+              {team.map((member) => (
                 <Reveal className="team-card" key={member.name}>
                   <div className="team-avatar">
-                    <span>M/{String(i + 1).padStart(2, "0")}</span>
-                    <Crosshair size={68} strokeWidth={0.6} />
+                    <img src={asset(member.photo)} alt={member.name} loading="lazy" width="400" height="400" />
                   </div>
-                  <span className="tag">NAME TO BE CONFIRMED</span>
                   <h3>{member.name}</h3>
-                  <strong>{member.role}</strong>
-                  <p>{member.responsibility}</p>
+                  <p>{member.major}</p>
                 </Reveal>
               ))}
             </div>
+            <div className="advisors-heading"><h3>Faculty guidance</h3><p>Supporting the team from design through validation.</p></div>
+            <div className="advisor-grid">
+              {advisors.map(advisor => (
+                <article className="advisor-card" key={advisor.name}>
+                  <img src={asset(advisor.photo)} alt={advisor.name} loading="lazy" width="112" height="112" />
+                  <div><span className="overline">{advisor.role}</span><h3>{advisor.name}</h3><p>{advisor.affiliation}<br />Stevens Institute of Technology</p></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="sponsors" className="section container sponsors-section">
+          <SectionTitle eyebrow="OUR SUPPORTERS" title={<>Supported by industry.<br /><span className="muted-heading">Guided by Stevens.</span></>}>
+            We’re grateful to the organizations helping bring MEDIC from an idea to a working inspection platform.
+          </SectionTitle>
+          <div className="sponsor-grid">
+            <article className="sponsor-card l3harris-card">
+              <span className="overline">INDUSTRY SPONSOR</span>
+              <h3 className="sponsor-wordmark">L3Harris<span>Technologies</span></h3>
+              <p>Selected for the 2026–2027 Stevens Institute of Technology Senior Design Mentor Program.</p>
+              <dl className="sponsor-details"><div><dt>Project funding</dt><dd>$2,000 approved</dd></div><div><dt>Technical mentorship</dt><dd>Mentor pairing planned</dd></div></dl>
+              <p className="sponsor-footnote">Planned support includes a technical kickoff and periodic design reviews throughout the academic year.</p>
+            </article>
+            <article className="sponsor-card ece-card">
+              <span className="overline">ACADEMIC SPONSOR</span>
+              <h3>Stevens Institute<br />of Technology</h3>
+              <strong>Department of Electrical<br />& Computer Engineering</strong>
+              <p>Our academic home and project sponsor, supporting a senior design team working across computer engineering and electrical engineering.</p>
+            </article>
           </div>
         </section>
 
@@ -792,7 +807,7 @@ export default function Home() {
           </h2>
           <a href="#/dashboard/overview" className="button primary">
             Explore the MEDIC Demo
-            <ArrowUpRight size={18} />
+            
           </a>
           <span className="closing-coordinate">
             MEDIC / SENIOR DESIGN / STEVENS
@@ -808,7 +823,7 @@ export default function Home() {
               <span>
                 {project.university}
                 <br />
-                Senior Design Project
+                Senior Design Project · {project.academicYear}
               </span>
             </div>
             <nav aria-label="Footer navigation">
@@ -816,7 +831,9 @@ export default function Home() {
               <a href="#technology">Technology</a>
               <a href="#architecture">System architecture</a>
               <a href="#progress">Development progress</a>
-              <a href="#team">The team</a>
+              <a href="#team">The team & advisors</a>
+              <a href="#sponsors">Sponsors</a>
+              <a href={project.detectionRepositoryUrl} target="_blank" rel="noreferrer">Detection software</a>
               <a href="#/dashboard/overview">Dashboard demo</a>
               {project.repositoryUrl && (
                 <a
@@ -824,8 +841,8 @@ export default function Home() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  GitHub repository
-                  <ArrowUpRight size={14} />
+                  Website source
+                  
                 </a>
               )}
             </nav>

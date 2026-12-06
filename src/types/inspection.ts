@@ -1,5 +1,5 @@
-export type DefectType = "Pothole" | "Pavement crack" | "Surface deterioration";
-export type Severity = "Low" | "Medium" | "High";
+export type DefectType = "Pothole" | "Pavement crack";
+export type Severity = "Low" | "Moderate" | "High";
 export type ReviewStatus = "Unreviewed" | "In review" | "Reviewed";
 export interface InspectionRecord {
   id: string;

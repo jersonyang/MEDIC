@@ -3,7 +3,7 @@ import L from "leaflet";
 import { MapPin, RotateCcw } from "lucide-react";
 import type { InspectionRecord } from "../../types/inspection";
 
-const colors = { Low: "#34d399", Medium: "#fbbf24", High: "#fb7185" };
+const colors = { Low: "#147d59", Moderate: "#996318", High: "#b4233a" };
 export default function InspectionMap({
   records,
   selectedId,
@@ -31,10 +31,10 @@ export default function InspectionMap({
     });
     map.current = instance;
     const tiles = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
       },
     );
@@ -59,7 +59,7 @@ export default function InspectionMap({
       const selected = selectedId === record.id;
       const marker = L.circleMarker([record.latitude, record.longitude], {
         radius: selected ? 12 : 7,
-        color: selected ? "#ffffff" : colors[record.severity],
+        color: selected ? "#172b47" : colors[record.severity],
         weight: selected ? 3 : 2,
         fillColor: colors[record.severity],
         fillOpacity: 0.8,

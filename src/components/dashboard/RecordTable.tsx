@@ -27,7 +27,7 @@ export default function RecordTable({
     ascending: boolean;
   }>({ key: "id", ascending: true });
   const sorted = [...records].sort((a, b) => {
-    const severity = { Low: 1, Medium: 2, High: 3 };
+    const severity = { Low: 1, Moderate: 2, High: 3 };
     const result =
       sort.key === "severity"
         ? severity[a.severity] - severity[b.severity]

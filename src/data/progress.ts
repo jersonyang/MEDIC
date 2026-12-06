@@ -1,44 +1,33 @@
-// Update an individual status only when the team confirms its actual progress.
+// Status descriptions reflect the supplied detection repository, not field certification.
 export const progress = [
   {
-    title: "Concept and requirements",
-    description:
-      "Define the inspection problem, constraints, and proposed system requirements.",
-    status: "Planned · status unverified",
+    title: "Project definition & architecture",
+    description: "A connected inspection workflow spanning image capture, detection, location, storage, and human review.",
+    status: "Documented",
   },
   {
-    title: "System architecture",
-    description:
-      "Specify acquisition, inference, geolocation, storage, and reporting interfaces.",
-    status: "Planned · status unverified",
+    title: "Computer vision software",
+    description: "YOLOv8n integration, image-quality checks, an OpenCV fallback, and evaluation tools are available in the detection repository.",
+    status: "Software prototype",
+  },
+  {
+    title: "Review, storage & reporting",
+    description: "The Flask application supports photo inspections, SQLite records, operator review, report exports, and queued remote synchronization.",
+    status: "Software prototype",
   },
   {
     title: "Hardware integration",
-    description: "Integrate the UAV, camera, Raspberry Pi 5, and AI HAT+.",
-    status: "Planned · status unverified",
+    description: "Bring the UAV, camera, Raspberry Pi 5, and planned accelerator together. Flight-controller and onboard performance need hardware testing.",
+    status: "In development",
   },
   {
-    title: "Computer vision development",
-    description:
-      "Prepare training data and evaluate the proposed detection and severity approach.",
-    status: "Planned · status unverified",
+    title: "Field testing & validation",
+    description: "Collect footage from the team's platform and validate detection, measurements, location estimates, and severity thresholds in operating conditions.",
+    status: "Planned",
   },
   {
-    title: "Bench testing",
-    description:
-      "Validate individual subsystems and integrated processing on the ground.",
-    status: "Planned · status unverified",
-  },
-  {
-    title: "Flight testing",
-    description:
-      "Plan supervised trials, safety procedures, and field validation.",
-    status: "Planned · status unverified",
-  },
-  {
-    title: "Final demonstration",
-    description:
-      "Present the integrated system and document limitations and findings.",
-    status: "Planned · status unverified",
+    title: "Integrated demonstration",
+    description: "Demonstrate the end-to-end platform and present measured results, limitations, and next steps.",
+    status: "Planned",
   },
 ];

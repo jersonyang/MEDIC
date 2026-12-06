@@ -34,7 +34,7 @@ export default function Architecture() {
     <div className="architecture">
       <div className="architecture-note">
         <span className="status-dot" />
-        PROPOSED SYSTEM ARCHITECTURE<span>Select a component to explore</span>
+        SYSTEM ARCHITECTURE<span>Select a component to explore</span>
       </div>
       <div className="architecture-layout">
         <div className="architecture-pipeline">
@@ -66,9 +66,10 @@ export default function Architecture() {
           </div>
           <h3>{architecture[selected].name}</h3>
           <p>{architecture[selected].detail}</p>
-          <span className="tag">PROPOSED · IN DEVELOPMENT</span>
+          <span className="tag">PLATFORM IN DEVELOPMENT</span>
           <div className="architecture-divider" />
-          <h4>Technical diagram library</h4>
+          <h4>Explore the implementation</h4>
+          <a className="text-link" href={project.detectionRepositoryUrl} target="_blank" rel="noreferrer">Detection software repository</a>
           {project.diagrams.length ? (
             project.diagrams.map((d) => (
               <a className="text-link" href={asset(d.file)} key={d.file}>
@@ -78,9 +79,7 @@ export default function Architecture() {
             ))
           ) : (
             <p>
-              No project algorithm diagrams have been supplied yet. Confirmed
-              diagrams can be added to the technical library as they become
-              available.
+              See the processing pipeline, model setup, and software documentation. Hardware integration and field validation remain in development.
             </p>
           )}
         </div>
