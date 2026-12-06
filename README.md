@@ -4,7 +4,7 @@ Monitoring and Early Detection Infrastructure Crafter is a senior design project
 
 | Page | Contents |
 | --- | --- |
-| Home | Project introduction, six student portraits, and two advisors |
+| Home | Animated inspection concept and eight clickable team profiles |
 | `#team` | Direct link to the team on the homepage |
 | `#/project` | Inspection workflow, system architecture, and development status |
 | `#/demo` | Recorded software examples and an interactive illustration |
@@ -35,7 +35,7 @@ Open the local address printed by Vite. To test data and interactions and build 
 
 | File | What to edit |
 | --- | --- |
-| `src/data/team.ts` | Names, majors, advisors, and portrait paths |
+| `src/data/team.ts` | Names, roles, biographies, optional project links, and portrait paths |
 | `public/images/team` and `public/images/advisors` | Student and faculty photos |
 | `src/pages/Home.tsx` | Homepage introduction and team layout |
 | `src/pages/ProjectPages.tsx` | Project, demo introduction, and sponsor acknowledgment |

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Camera, ClipboardCheck, Plus, ScanLine } from "lucide-react";
+import { ArrowRight, Camera, ClipboardCheck, Plus, ScanLine } from "lucide-react";
 import Architecture from "../components/architecture/Architecture";
 import { Drone } from "../components/landing/DroneScene";
 import SoftwarePreview from "../components/landing/SoftwarePreview";
@@ -75,7 +75,7 @@ export function SponsorsPage() {
             <img src={asset("images/partners/stevens.png")} alt="Stevens Institute of Technology" width="126" />
           </a>
           <h2>Stevens Institute of Technology</h2>
-          <p>The Department of Electrical and Computer Engineering sponsors MEDIC. Professors Hong Man and Kevin Lu advise the team throughout senior design.</p>
+          <p>The Department of Electrical and Computer Engineering sponsors MEDIC. Professor Hong Man advises the project, and Professor Kevin Lu teaches the senior design course.</p>
         </article>
       </div>
     </div>

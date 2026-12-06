@@ -8,10 +8,10 @@ This update uses the project source from [jersonyang/MEDIC at a7f8e21](https://g
 
 - Six student names, majors, and original portraits: https://sites.google.com/stevens.edu/medic/home
 - Existing faculty advisor Professor Hong Man and his portrait: the original Google Site above.
-- Professor Kevin Lu's Senior Design Advisor role: user instruction.
+- Professor Kevin Lu teaches the team’s senior design course. Faculty biographies draw on the Stevens profiles for [Hong Man](https://www.stevens.edu/profile/hman) and [Kevin Lu](https://www.stevens.edu/profile/klu2).
 - Kevin Lu portrait: https://www.stevens.edu/profile/klu2
 
-Photos are unmodified source images. CSS fits them into consistent frames; it does not alter the original files. Faculty and student portraits retain their owners' rights. Year-in-program labels from the old page were omitted to avoid carrying forward stale dates. No individual project responsibilities were inferred.
+Photos are unmodified source images. CSS fits them into consistent frames; it does not alter the original files. Faculty and student portraits retain their owners' rights. Year-in-program labels from the old page were omitted to avoid carrying forward stale dates. Student profiles summarize team contributions and describe proposed testing responsibilities as planned work.
 
 ## Sponsorship
 

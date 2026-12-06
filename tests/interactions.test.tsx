@@ -299,8 +299,22 @@ test("the short homepage leads with the team and public navigation opens the cor
   const team = screen.getByRole("region", { name: "Meet the team" });
   assert.equal(document.getElementById("home")?.nextElementSibling, team);
   assert.ok(within(team).getByText("Jacoby Blanke"));
-  assert.ok(within(team).getByText("Professor Kevin Lu"));
+  assert.ok(within(team).getByRole("button", { name: "About Professor Kevin Lu" }));
   assert.equal(within(team).getAllByRole("listitem").length, 8);
+  assert.equal(within(team).getAllByRole("list").length, 1);
+  const profiles = within(team).getAllByRole("button", { name: /^About / });
+  assert.equal(profiles.length, 8);
+  for (const button of profiles) {
+    fireEvent.click(button);
+    const name = button.getAttribute("aria-label")!.slice(6);
+    const profile = screen.getByRole("dialog", { name });
+    assert.ok(profile.querySelector("p")?.textContent);
+    fireEvent.click(within(profile).getByRole("button", { name: "Close dialog" }));
+    assert.equal(profile.hasAttribute("open"), false);
+  }
+  const scene = screen.getByRole("img", { name: /Concept animation/ });
+  fireEvent.click(screen.getByRole("button", { name: "Replay inspection animation" }));
+  assert.equal(scene.isConnected, false);
   fireEvent.click(within(nav).getByRole("link", { name: "Sponsors" }));
   await screen.findByRole("heading", { name: "Sponsors" });
   assert.ok(screen.getByRole("img", { name: "L3Harris Technologies" }));
