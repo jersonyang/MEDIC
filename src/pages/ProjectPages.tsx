@@ -60,27 +60,24 @@ export function SponsorsPage() {
   return (
     <div id="/sponsors" className="public-wrap inner-page sponsors-page">
       <div className="page-intro sponsors-intro"><h1>Sponsors</h1><span>Academic year {project.academicYear}</span></div>
-      <article aria-labelledby="industry-heading">
-        <div className="sponsor-feature">
-          <div className="sponsor-identity">
-            <p className="sponsor-role">Industry sponsor</p>
-            <h2 id="industry-heading"><a href="https://www.l3harris.com/"><img src={asset("images/partners/l3harris.svg")} width="336" height="72" alt="L3Harris Technologies" /></a></h2>
-            <p>L3Harris selected MEDIC for the Stevens Institute of Technology Senior Design Mentor Program.</p>
-          </div>
-          <figure className="sponsor-aerial">
-            <img src={asset("images/aerial/pulaski-skyway.jpg")} width="1280" height="725" alt="The Pulaski Skyway crossing the Hackensack River in New Jersey." />
-            <figcaption><span>Pulaski Skyway, NJ</span><span>NJOGIS · 2020</span></figcaption>
-          </figure>
-        </div>
-        <div className="award-terms">
-          <p className="award-funding"><strong>$2,000</strong><span>Approved project funding</span></p>
-          <div className="award-mentorship"><h3>Technical mentorship</h3><p>L3Harris plans to pair the team with a mentor for a technical kickoff and design reviews throughout the year.</p></div>
-        </div>
-      </article>
-      <section className="academic-credit" aria-labelledby="academic-heading">
-        <p className="sponsor-role">Academic sponsor</p>
-        <div><h2 id="academic-heading">Stevens Institute of Technology</h2><a className="public-link" href="https://www.stevens.edu/school-engineering-science/departments/electrical-computer-engineering">Department of Electrical and Computer Engineering <ArrowUpRight size={16} aria-hidden="true" /></a></div>
-      </section>
+      <div className="partner-pair">
+        <article>
+          <p className="partner-type">Industry sponsor</p>
+          <a className="partner-logo" href="https://www.l3harris.com/">
+            <img src={asset("images/partners/l3harris.svg")} alt="L3Harris Technologies" width="270" />
+          </a>
+          <h2>L3Harris Technologies</h2>
+          <p>L3Harris approved <strong>$2,000</strong> for MEDIC through the Senior Design Mentor Program and plans to provide technical mentorship and design reviews.</p>
+        </article>
+        <article>
+          <p className="partner-type">Academic sponsor</p>
+          <a className="partner-logo" href="https://www.stevens.edu/school-engineering-science/departments/electrical-computer-engineering">
+            <img src={asset("images/partners/stevens.png")} alt="Stevens Institute of Technology" width="126" />
+          </a>
+          <h2>Stevens Institute of Technology</h2>
+          <p>The Department of Electrical and Computer Engineering sponsors MEDIC. Professors Hong Man and Kevin Lu advise the team throughout senior design.</p>
+        </article>
+      </div>
     </div>
   );
 }

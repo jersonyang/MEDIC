@@ -19,9 +19,7 @@ The user supplied the L3Harris award notice: $2,000 approved funding, 2026–202
 
 The L3Harris Technologies logo is reproduced from the [corporate media package artwork on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L3Harris_Technologies_logo.svg). The mark belongs to L3Harris Technologies. The academic sponsor link goes to the [Department of Electrical and Computer Engineering](https://www.stevens.edu/school-engineering-science/departments/electrical-computer-engineering).
 
-## New Jersey aerial photography
-
-The Lincoln Tunnel approach and Pulaski Skyway photographs come from the NJ Office of Information Technology, Office of GIS (NJOGIS), 2020 Natural Color Orthophotography. Both are local JPEG exports from the [New Jersey imagery service](https://maps.nj.gov/arcgis/rest/services/Basemap/Orthos_Natural_2020_NJ_WM/MapServer). The photographs illustrate local infrastructure. See the [imagery program](https://www.nj.gov/njgin/edata/imagery/) for credits and acquisition details.
+The [Stevens Institute of Technology 2022 logo](https://upload.wikimedia.org/wikipedia/en/5/52/Stevens_Institute_of_Technology_Logo_2022.png) belongs to Stevens Institute of Technology and identifies the academic sponsor.
 
 ## Detection software and screenshots
 

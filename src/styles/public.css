@@ -1,8 +1,8 @@
 /* Public project pages share one compact header and an always-visible navigation. */
 html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
 .medic-site {
-  --ink: #172322;
-  --secondary: #505d59;
+  --ink: #000;
+  --secondary: #333;
   --rule: #d9dfdb;
   --paper: #f1f3ef;
   --accent: #a82d37;
@@ -22,7 +22,7 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
 .public-header .brand svg { width: 25px; height: 24px; color: var(--accent); }
 .public-header .brand > span { font-size: 1.25rem; font-weight: 700; letter-spacing: -.05em; }
 .public-header nav { display: flex; align-items: center; gap: clamp(17px, 2.7vw, 40px); }
-.public-header nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 500; color: #40504b; }
+.public-header nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 500; color: #000; }
 .public-header nav a:is(:hover, [aria-current]) { color: var(--ink); }
 .public-header nav a::after { content: ""; position: absolute; inset: auto 0 4px; border-bottom: 2px solid transparent; }
 .public-header nav a[aria-current]::after { border-color: var(--accent); }
@@ -39,29 +39,21 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
 .public-link:hover, .public-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .public-main nav a:focus-visible, .public-main summary:focus-visible { outline: 2px solid #245b82; outline-offset: 4px; }
 
-.home-intro { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: clamp(25px, 5vw, 78px); padding-block: clamp(22px, 2.55vw, 34px); }
-.home-intro-copy h1 { font-size: clamp(2.85rem, 4.85vw, 4.3rem); }
-.home-intro-copy > p { max-width: 37ch; margin-block: 14px 20px; font-size: clamp(.98rem, 1.45vw, 1.13rem); line-height: 1.48; }
-.home-aerial, .sponsor-aerial { margin: 0; position: relative; background: #dce3dc; overflow: hidden; isolation: isolate; }
-.home-aerial { height: clamp(220px, 20vw, 277px); border-radius: 7px; }
-.home-aerial img, .sponsor-aerial img { width: 100%; height: 100%; object-fit: cover; }
-.home-aerial img { object-position: 50% 46%; }
-.home-aerial figcaption, .sponsor-aerial figcaption { position: absolute; inset: auto 0 0; display: flex; align-items: end; justify-content: space-between; gap: 9px; padding: 33px 15px 11px; color: white; background: linear-gradient(transparent, #101a18bb); font-size: .69rem; font-weight: 500; letter-spacing: .005em; }
+.home-intro { text-align: center; padding-block: clamp(32px, 4vw, 58px); }
+.home-intro-copy h1 { font-size: clamp(2.5rem, 5.25vw, 4.8rem); text-wrap: balance; }
+.home-intro-copy > p { max-width: 50ch; margin: 15px auto 20px; font-size: clamp(1rem, 1.5vw, 1.17rem); line-height: 1.48; text-wrap: balance; }
 .people-section { border-top: 1px solid var(--rule); padding-top: clamp(21px, 2.2vw, 30px); }
 .people-section > h2 { margin-bottom: clamp(15px, 1.7vw, 23px); }
 .people-list, .faculty-line ul, .workflow-list { list-style: none; padding: 0; margin: 0; }
 .people-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.45vw, 20px); }
 .people-list img { width: 100%; aspect-ratio: 1.09; height: auto; object-fit: cover; object-position: 50% 32%; border-radius: 5px; background: var(--paper); }
-.people-list li:nth-child(2) img { object-position: 50% 28%; }
+.team-group:first-of-type .people-list li:nth-child(2) img { object-position: 50% 28%; }
 .people-list li:nth-child(6) img { object-position: 50% 29%; }
-.people-list h3 { font-size: clamp(.91rem, 1.18vw, 1.04rem); line-height: 1.25; font-weight: 600; letter-spacing: -.026em; margin-top: 10px; }
-.people-list p, .faculty-line li p { font-size: .79rem; line-height: 1.4; margin-top: 3px; }
-.faculty-line { display: flex; align-items: center; gap: clamp(24px, 5vw, 74px); padding-block: 23px 28px; margin-top: clamp(23px, 2.5vw, 35px); border-top: 1px solid var(--rule); }
-.faculty-line > h3 { font-size: 1.15rem; letter-spacing: -.035em; }
-.faculty-line ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 70px); }
-.faculty-line li { display: flex; align-items: center; gap: 12px; }
-.faculty-line img { width: 46px; height: 46px; object-fit: cover; object-position: 50% 26%; border-radius: 50%; }
-.faculty-line h4 { font-size: .92rem; font-weight: 600; line-height: 1.3; letter-spacing: -.023em; }
+.people-list h4 { font-size: clamp(.91rem, 1.18vw, 1.04rem); line-height: 1.25; font-weight: 600; letter-spacing: -.026em; margin-top: 10px; }
+.people-list p { font-size: .79rem; line-height: 1.4; margin-top: 3px; }
+.faculty-title { margin: 28px 0 18px; padding-top: 23px; border-top: 1px solid var(--rule); font-size: clamp(1.9rem, 3vw, 2.8rem); letter-spacing: -.055em; }
+.team-group:last-child { padding-bottom: 32px; }
+.people-list h4 { color: #000; }
 .public-footer { border-top: 1px solid var(--rule); }
 .public-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 55px; color: var(--secondary); font-size: .76rem; }
 .public-footer-inner > span { display: flex; align-items: center; gap: 8px; }
@@ -93,27 +85,25 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
 .progress-lines dt { font-size: .91rem; font-weight: 600; }
 .progress-lines dd { margin: 0; color: var(--secondary); font-size: .91rem; line-height: 1.5; }
 
-/* One editorial feature leads the sponsorship page. */
 .sponsors-intro { align-items: baseline; }
-.sponsors-intro > span { font-size: .875rem; color: var(--secondary); }
-.sponsor-feature { display: grid; grid-template-columns: 1fr 1fr; isolation: isolate; position: relative; overflow: hidden; background: #f2f4f0; border-radius: 7px; }
-.sponsor-identity { align-self: center; padding: clamp(24px, 3.5vw, 47px); }
-.sponsor-role { color: var(--secondary); font-size: .81rem; line-height: 1.35; font-weight: 600; }
-.sponsor-identity h2 { margin-block: 19px 20px; }
-.sponsor-identity h2 a { display: inline-block; vertical-align: top; }
-.sponsor-identity h2 img { width: clamp(205px, 23vw, 315px); height: auto; }
-.sponsor-identity > p:last-child { color: #34433e; max-width: 39ch; font-size: 1rem; line-height: 1.5; }
-.sponsor-aerial { min-height: 244px; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
-.sponsor-aerial > img { position: absolute; inset: 0; object-position: 50% 53%; filter: saturate(.66); }
-.sponsor-aerial figcaption { padding-left: 16%; }
-.award-terms { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 22px; padding: clamp(22px, 2.4vw, 32px) clamp(23px, 3.5vw, 47px); }
-.award-funding strong { display: block; color: var(--ink); font-size: clamp(2.6rem, 4.6vw, 4.2rem); font-weight: 500; line-height: 1; letter-spacing: -.067em; }
-.award-funding span { display: block; font-size: .87rem; line-height: 1.4; margin-top: 6px; }
-.award-mentorship h3 { font-size: 1.13rem; font-weight: 600; letter-spacing: -.03em; }
-.award-mentorship p { max-width: 46ch; font-size: .94rem; line-height: 1.5; margin-top: 6px; }
-.academic-credit { display: grid; grid-template-columns: .47fr 1fr; align-items: baseline; gap: 18px; border-top: 1px solid var(--rule); padding: clamp(22px, 2.7vw, 38px) clamp(23px, 3.5vw, 47px) 0; }
-.academic-credit h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); letter-spacing: -.05em; }
-.academic-credit .public-link { margin-top: 7px; font-weight: 450; line-height: 1.4; }
+.sponsors-intro > span { font-size: .875rem; }
+.partner-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-block: 1px solid var(--rule); }
+.partner-pair article { text-align: center; padding: 36px clamp(18px, 3vw, 44px) 45px; }
+.partner-pair article + article { border-left: 1px solid var(--rule); }
+.partner-pair .partner-type { color: #000; font-weight: 600; font-size: .95rem; }
+.partner-logo { display: flex; align-items: center; justify-content: center; height: 205px; }
+.partner-logo img { height: auto; max-width: 90%; }
+.partner-pair h2 { font-size: clamp(1.35rem, 2.1vw, 1.8rem); text-wrap: balance; }
+.partner-pair article > p:last-child { max-width: 43ch; margin: 14px auto 0; font-size: .96rem; line-height: 1.55; text-wrap: pretty; }
+@media (max-width: 680px) {
+  .partner-pair { grid-template-columns: 1fr; }
+  .partner-pair article { padding: 20px 0 25px; }
+  .partner-pair article + article { border-left: none; border-top: 1px solid var(--rule); }
+  .partner-logo { height: 125px; }
+  .partner-logo img { max-height: 103px; max-width: 205px; width: auto; }
+  .partner-logo img[src$=".svg"] { width: 205px; }
+  .sponsors-intro > span { font-size: .75rem; }
+}
 
 /* Keep recorded software and the interactive examples visually distinct. */
 .demo-intro .public-button { flex: none; }
@@ -137,11 +127,7 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
   .public-wrap { width: calc(100% - 52px); }
   .people-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px 17px; }
   .people-list img { aspect-ratio: 1.3; }
-  .home-intro { gap: 24px; grid-template-columns: 1fr 1.04fr; }
-  .home-intro-copy h1 { font-size: clamp(2.25rem, 5.2vw, 2.95rem); }
-  .home-aerial { height: 235px; }
   .project-intro { grid-template-columns: 1.2fr .8fr; gap: 24px; }
-  .academic-credit { grid-template-columns: .38fr 1fr; }
 }
 @media (max-width: 620px) {
   .public-wrap { width: calc(100% - 36px); }
@@ -152,38 +138,14 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
   .public-header nav { gap: clamp(10px, 3.2vw, 20px); }
   .public-header nav a { font-size: .8rem; }
   .public-header nav a::after { bottom: 3px; }
-  .home-intro { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 21px; }
-  .home-intro-copy h1 { font-size: clamp(2.65rem, 9.8vw, 3.65rem); }
-  .home-intro-copy > p { margin-block: 10px 14px; font-size: 1rem; max-width: 41ch; }
-  .home-aerial { height: clamp(112px, 27vw, 155px); }
-  .home-aerial img { object-position: 50% 47%; }
-  .home-aerial figcaption, .sponsor-aerial figcaption { padding: 25px 10px 7px; font-size: .64rem; }
   .people-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 13px; }
   .people-list img { aspect-ratio: 1.19; }
-  .people-list h3 { margin-top: 7px; font-size: .94rem; }
-  .people-list p, .faculty-line li p { font-size: .76rem; }
-  .faculty-line { display: block; padding: 18px 0 22px; margin-top: 22px; }
-  .faculty-line > h3 { margin-bottom: 13px; }
-  .faculty-line ul { gap: 12px; }
-  .faculty-line li { gap: 8px; }
-  .faculty-line img { width: 37px; height: 37px; }
-  .faculty-line h4 { font-size: .81rem; }
+  .people-list h4 { margin-top: 7px; font-size: .94rem; }
+  .people-list p { font-size: .76rem; }
   .public-footer-inner { font-size: .69rem; }
   .page-intro { align-items: start; padding-block: 25px 21px; }
   .sponsors-intro { align-items: baseline; }
   .sponsors-intro > span { font-size: .72rem; }
-  .sponsor-feature { grid-template-columns: 1fr; }
-  .sponsor-identity { padding: 22px; }
-  .sponsor-identity h2 { margin: 16px 0 14px; }
-  .sponsor-identity > p:last-child { font-size: .93rem; }
-  .sponsor-aerial { min-height: 122px; clip-path: none; }
-  .sponsor-aerial img { object-position: 50% 54%; }
-  .award-terms { padding: 21px 0; grid-template-columns: .7fr 1fr; gap: 16px; align-items: start; }
-  .award-funding span { font-size: .77rem; }
-  .award-mentorship h3 { font-size: .98rem; }
-  .award-mentorship p { font-size: .85rem; }
-  .academic-credit { grid-template-columns: 1fr; gap: 9px; padding: 19px 0 0; }
-  .academic-credit .public-link { font-size: .81rem; }
   .project-intro { grid-template-columns: 1fr; gap: 17px; }
   .project-intro > div > p, .page-intro p { font-size: .95rem; margin-top: 12px; }
   .aircraft-figure { height: 135px; }
@@ -204,6 +166,5 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
   .public-wrap { width: calc(100% - 28px); }
   .public-header nav { gap: 9px; }
   .public-header nav a { font-size: .76rem; }
-  .faculty-line ul { grid-template-columns: 1fr; }
-  .award-terms { grid-template-columns: 1fr; }
 }
+.public-header .brand svg, .public-header .brand > span, .dashboard-shell .brand { color: #000; }
