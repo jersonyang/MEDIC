@@ -121,9 +121,9 @@ export default function Dashboard({ view }: { view: string }) {
             No live system connection.
           </p>
         </div>
-        <a href="#home" className="back-to-site">
+        <a href="#/demo" className="back-to-site">
           <ArrowLeft size={16} />
-          Back to project
+          Back to demo
         </a>
         <div className="sidebar-version">
           MEDIC / SENIOR DESIGN<span>DEMO v1.0</span>

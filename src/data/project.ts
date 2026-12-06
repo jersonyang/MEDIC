@@ -9,44 +9,16 @@ export const project = {
 };
 export const workflow = [
   {
-    title: "Plan the mission",
-    short: "Define the route",
-    text: "An operator selects an inspection area and GPS waypoints. The proposed route remains under human supervision.",
-    tech: "GPS waypoints · Flight controller",
-    input: "Inspection area + operator constraints",
-    output: "Planned waypoint route",
+    title: "Capture the road",
+    text: "The proposed aircraft would photograph the pavement along a route supervised by an operator.",
   },
   {
-    title: "Capture roadway images",
-    short: "See the surface",
-    text: "The UAV follows the planned route while the camera captures roadway imagery. The operator can take manual control when necessary.",
-    tech: "Camera subsystem · Supervised UAV",
-    input: "Approved waypoint route",
-    output: "Road images + capture timestamps",
+    title: "Flag potential damage",
+    text: "Our computer vision software checks each image and marks possible cracks and potholes.",
   },
   {
-    title: "Detect roadway defects",
-    short: "Find the details",
-    text: "The Python pipeline checks image quality, then uses a trained YOLOv8n model to find potholes and cracks. OpenCV provides a baseline fallback when trained weights are unavailable.",
-    tech: "Image quality · YOLOv8n · OpenCV fallback",
-    input: "Preprocessed roadway imagery",
-    output: "Candidate boxes, classes + confidence",
-  },
-  {
-    title: "Record and evaluate",
-    short: "Add the context",
-    text: "The software associates detections with timestamps and available position data. Measurements use camera geometry and altitude; missing inputs are flagged for review. Severity thresholds still require validation.",
-    tech: "GPS association · Severity rules",
-    input: "Detections + position records",
-    output: "Geographic inspection records",
-  },
-  {
-    title: "Review inspection results",
-    short: "Inform the next step",
-    text: "The Python application stores records in SQLite, supports remote synchronization, and provides operator review and report exports. The public website demonstrates review with sample data.",
-    tech: "SQLite · Flask dashboard · Reports",
-    input: "Stored inspection records",
-    output: "Reviewed findings + inspection reports",
+    title: "Review the findings",
+    text: "An inspector can confirm or dismiss each finding and export a report with the available location data.",
   },
 ];
 export const architecture = [

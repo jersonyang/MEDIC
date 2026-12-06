@@ -2,7 +2,7 @@
 
 ## Website baseline
 
-The uploaded `MEDIC-main.zip` matches the public website tree at commit `3aa2451c968bc4718f91b9a6bcd2bc5db0245240` in https://github.com/jersonyang/MEDIC.
+This update uses the project source from [jersonyang/MEDIC at a7f8e21](https://github.com/jersonyang/MEDIC/tree/a7f8e21a2901b7f7c8af2be995f00d53915153cf).
 
 ## Team and faculty
 
@@ -16,6 +16,12 @@ Photos are unmodified source images. CSS fits them into consistent frames; it do
 ## Sponsorship
 
 The user supplied the L3Harris award notice: $2,000 approved funding, 2026–2027 Stevens Senior Design Mentor Program, planned mentor pairing, kickoff, and periodic design reviews. The website summarizes those facts without publishing the email itself or claiming a mentor is already assigned. The original ECE Department sponsorship is retained.
+
+The L3Harris Technologies logo is reproduced from the [corporate media package artwork on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L3Harris_Technologies_logo.svg). The mark belongs to L3Harris Technologies. The academic sponsor link goes to the [Department of Electrical and Computer Engineering](https://www.stevens.edu/school-engineering-science/departments/electrical-computer-engineering).
+
+## New Jersey aerial photography
+
+The Lincoln Tunnel approach and Pulaski Skyway photographs come from the NJ Office of Information Technology, Office of GIS (NJOGIS), 2020 Natural Color Orthophotography. Both are local JPEG exports from the [New Jersey imagery service](https://maps.nj.gov/arcgis/rest/services/Basemap/Orthos_Natural_2020_NJ_WM/MapServer). The photographs illustrate local infrastructure. See the [imagery program](https://www.nj.gov/njgin/edata/imagery/) for credits and acquisition details.
 
 ## Detection software and screenshots
 

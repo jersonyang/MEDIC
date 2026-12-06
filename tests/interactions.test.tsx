@@ -90,7 +90,7 @@ const { createElement } = await import("react");
 const { render, screen, fireEvent, cleanup, waitFor, within } =
   await import("@testing-library/react");
 const { default: Dashboard } = await import("../src/pages/Dashboard");
-const { default: Home } = await import("../src/pages/Home");
+const { default: App } = await import("../src/App");
 const { default: DetectionPreview } =
   await import("../src/components/landing/DetectionPreview");
 const { default: SoftwarePreview } =
@@ -292,55 +292,41 @@ test("architecture components reveal their corresponding technical descriptions"
   assert.ok(screen.getByText(/No cloud backend is connected/));
   cleanup();
 });
-test("public navigation, workflow keyboard tabs, mobile menu, and anchor targets are present", () => {
-  render(createElement(Home));
-  for (const link of document.querySelectorAll('a[href^="#"]')) {
-    const href = link.getAttribute("href")!;
-    if (href.startsWith("#/")) continue;
-    assert.ok(document.getElementById(href.slice(1)), `Missing anchor ${href}`);
-  }
-  fireEvent.click(screen.getByRole("tab", { name: /Detect roadway defects/ }));
-  assert.equal(
-    screen
-      .getByRole("tab", { name: /Detect roadway defects/ })
-      .getAttribute("aria-selected"),
-    "true",
-  );
-  assert.ok(screen.getByRole("tabpanel").textContent?.includes("YOLO"));
-  fireEvent.keyDown(
-    screen.getByRole("tab", { name: /Detect roadway defects/ }),
-    { key: "ArrowRight" },
-  );
-  assert.equal(
-    screen
-      .getByRole("tab", { name: /Record and evaluate/ })
-      .getAttribute("aria-selected"),
-    "true",
-  );
-  fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
-  assert.ok(
-    screen.getByRole("dialog", { name: "Navigation" }).hasAttribute("open"),
-  );
-  fireEvent.click(
-    within(screen.getByRole("dialog", { name: "Navigation" })).getByRole(
-      "link",
-      { name: /Technology/ },
-    ),
-  );
-  assert.equal(
-    document.querySelector(".mobile-nav-dialog")?.hasAttribute("open"),
-    false,
-  );
+test("the short homepage leads with the team and public navigation opens the corresponding pages", async () => {
+  dom.window.history.replaceState(null, "", "/");
+  render(createElement(App));
+  const nav = screen.getByRole("navigation", { name: "Main navigation" });
+  const team = screen.getByRole("region", { name: "Meet the team" });
+  assert.equal(document.getElementById("home")?.nextElementSibling, team);
+  assert.ok(within(team).getByText("Jacoby Blanke"));
+  assert.ok(within(team).getByText("Professor Kevin Lu"));
+  assert.equal(within(team).getAllByRole("listitem").length, 8);
+  fireEvent.click(within(nav).getByRole("link", { name: "Sponsors" }));
+  await screen.findByRole("heading", { name: "Sponsors" });
+  assert.ok(screen.getByRole("img", { name: "L3Harris Technologies" }));
+  assert.ok(screen.getByText("$2,000"));
+  assert.equal(within(nav).getByRole("link", { name: "Sponsors" }).getAttribute("aria-current"), "page");
+  fireEvent.click(within(nav).getByRole("link", { name: "Project" }));
+  await screen.findByRole("heading", { name: "How MEDIC works" });
+  assert.equal(document.getElementById("architecture")?.hasAttribute("open"), false);
+  dom.window.location.hash = "#architecture";
+  await waitFor(() => assert.ok(document.getElementById("architecture")?.hasAttribute("open")));
+  fireEvent.click(within(nav).getByRole("link", { name: "Demo" }));
+  await screen.findByRole("heading", { name: "Inspection demo" });
+  assert.equal(screen.getByRole("link", { name: "Open dashboard" }).getAttribute("href"), "#/dashboard/overview");
+  fireEvent.click(within(nav).getByRole("link", { name: "Team" }));
+  await screen.findByRole("heading", { name: "Meet the team" });
+  assert.equal(dom.window.document.activeElement?.id, "team");
   cleanup();
 });
 
 test("recorded software previews switch, enlarge, close, and separate the interactive illustration", () => {
   render(createElement(SoftwarePreview));
-  assert.ok(screen.getByRole("heading", { name: "From road photos to reviewable findings." }));
-  assert.ok(screen.getByText(/earlier rdd2022-yolov8n-v3/, { selector: "figcaption" }));
+  assert.ok(screen.getByRole("heading", { name: "Review a road photo" }));
+  assert.ok(screen.getByText(/earlier v3 model/, { selector: "figcaption" }));
   assert.equal(document.querySelectorAll(".detection-box").length, 0);
   fireEvent.click(screen.getByRole("button", { name: "Simulated mission" }));
-  assert.ok(screen.getByRole("heading", { name: "Follow a simulated inspection mission." }));
+  assert.ok(screen.getByRole("heading", { name: "Follow a simulated flight" }));
   fireEvent.click(screen.getByRole("button", { name: "Enlarge simulated mission screenshot" }));
   assert.ok(screen.getByRole("dialog", { name: "Simulated mission — recorded screenshot" }).hasAttribute("open"));
   fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
