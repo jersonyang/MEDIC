@@ -1,4 +1,5 @@
-import { ArrowRight, Camera, ClipboardCheck, Plus, ScanLine } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Camera, ClipboardCheck, Plus, RotateCcw, ScanLine } from "lucide-react";
 import Architecture from "../components/architecture/Architecture";
 import { Drone } from "../components/landing/DroneScene";
 import SoftwarePreview from "../components/landing/SoftwarePreview";
@@ -9,6 +10,25 @@ import { asset } from "../lib/inspectionData";
 
 const workflowIcons = [Camera, ScanLine, ClipboardCheck];
 
+function InspectionAnimation() {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="inspection-motion">
+      <div key={run} className="inspection-scene" role="img"
+        aria-label="Concept animation of a drone scanning a road and marking a possible pothole for review.">
+        <div className="inspection-road" />
+        <div className="inspection-beam" />
+        <Drone className="inspection-aircraft" />
+        <div className="inspection-finding"><span>Possible pothole</span></div>
+      </div>
+      <button type="button" aria-label="Replay inspection animation"
+        onClick={() => setRun(value => value + 1)}>
+        <RotateCcw size={16} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export function ProjectPage() {
   return (
     <div id="/project" className="public-wrap inner-page">
@@ -18,7 +38,7 @@ export function ProjectPage() {
           <p><strong>{project.fullName}</strong> is a senior design project at {project.university}. Our goal is to help inspectors locate pavement damage from the air.</p>
           <a className="public-link" href="#/demo">See a detection example <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
-        <figure className="aircraft-figure"><Drone /><figcaption>Aircraft concept</figcaption></figure>
+        <InspectionAnimation />
       </section>
       <section id="workflow" tabIndex={-1} aria-label="Inspection workflow">
         <ol className="workflow-list">

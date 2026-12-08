@@ -312,9 +312,10 @@ test("the short homepage leads with the team and public navigation opens the cor
     fireEvent.click(within(profile).getByRole("button", { name: "Close dialog" }));
     assert.equal(profile.hasAttribute("open"), false);
   }
-  const scene = screen.getByRole("img", { name: /Concept animation/ });
-  fireEvent.click(screen.getByRole("button", { name: "Replay inspection animation" }));
-  assert.equal(scene.isConnected, false);
+  const intro = screen.getByTitle("We are MEDIC — Project introduction");
+  assert.equal(intro.tagName, "IFRAME");
+  assert.equal(intro.getAttribute("src"), "https://www.youtube-nocookie.com/embed/rUDBolXaTe8?playsinline=1");
+  assert.ok(intro.hasAttribute("allowfullscreen"));
   fireEvent.click(within(nav).getByRole("link", { name: "Sponsors" }));
   await screen.findByRole("heading", { name: "Sponsors" });
   assert.ok(screen.getByRole("img", { name: "L3Harris Technologies" }));
@@ -322,6 +323,10 @@ test("the short homepage leads with the team and public navigation opens the cor
   assert.equal(within(nav).getByRole("link", { name: "Sponsors" }).getAttribute("aria-current"), "page");
   fireEvent.click(within(nav).getByRole("link", { name: "Project" }));
   await screen.findByRole("heading", { name: "How MEDIC works" });
+  assert.equal(intro.isConnected, false);
+  const scene = screen.getByRole("img", { name: /Concept animation/ });
+  fireEvent.click(screen.getByRole("button", { name: "Replay inspection animation" }));
+  assert.equal(scene.isConnected, false);
   assert.equal(document.getElementById("architecture")?.hasAttribute("open"), false);
   dom.window.location.hash = "#architecture";
   await waitFor(() => assert.ok(document.getElementById("architecture")?.hasAttribute("open")));

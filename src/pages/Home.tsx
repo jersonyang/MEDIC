@@ -1,28 +1,8 @@
 import { useState } from "react";
-import { ArrowRight, Plus, RotateCcw } from "lucide-react";
-import { Drone } from "../components/landing/DroneScene";
+import { ArrowRight, Plus } from "lucide-react";
 import { Dialog } from "../components/ui/Primitives";
 import { team, type TeamMember } from "../data/team";
 import { asset } from "../lib/inspectionData";
-
-function InspectionAnimation() {
-  const [run, setRun] = useState(0);
-  return (
-    <div className="inspection-motion">
-      <div key={run} className="inspection-scene" role="img"
-        aria-label="Concept animation of a drone scanning a road and marking a possible pothole for review.">
-        <div className="inspection-road" />
-        <div className="inspection-beam" />
-        <Drone className="inspection-aircraft" />
-        <div className="inspection-finding"><span>Possible pothole</span></div>
-      </div>
-      <button type="button" aria-label="Replay inspection animation"
-        onClick={() => setRun(value => value + 1)}>
-        <RotateCcw size={16} aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
 
 export default function Home() {
   const [selected, setSelected] = useState<TeamMember | null>(null);
@@ -34,7 +14,14 @@ export default function Home() {
           <p>We’re building a drone-based system that flags cracks and potholes for human review.</p>
           <a className="public-button" href="#/demo">Explore the demo <ArrowRight size={17} aria-hidden="true" /></a>
         </div>
-        <InspectionAnimation />
+        <iframe
+          className="intro-video"
+          title="We are MEDIC — Project introduction"
+          src="https://www.youtube-nocookie.com/embed/rUDBolXaTe8?playsinline=1"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
       </section>
       <section className="people-section" id="team" aria-labelledby="team-heading" tabIndex={-1}>
         <h2 id="team-heading">Meet the team</h2>

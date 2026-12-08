@@ -4,9 +4,9 @@ Monitoring and Early Detection Infrastructure Crafter is a senior design project
 
 | Page | Contents |
 | --- | --- |
-| Home | Animated inspection concept and eight clickable team profiles |
+| Home | Embedded “We are MEDIC” introduction and eight clickable team profiles |
 | `#team` | Direct link to the team on the homepage |
-| `#/project` | Inspection workflow, system architecture, and development status |
+| `#/project` | Animated inspection concept, workflow, architecture, and development status |
 | `#/demo` | Recorded software examples and an interactive illustration |
 | `#/dashboard/overview` | Sample inspection map, filters, records, analytics, and CSV export |
 | `#/sponsors` | L3Harris and the Stevens Department of Electrical and Computer Engineering |
