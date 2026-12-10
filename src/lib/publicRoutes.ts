@@ -1,11 +1,11 @@
-export type PublicPage = "home" | "project" | "demo" | "sponsors";
+export type PublicPage = "home" | "team" | "project" | "demo" | "sponsors";
 
 type Destination = { page: PublicPage; section?: string };
 
 // Keep links that were shared before the single-page site was reorganized.
 const destinations: Record<string, Destination> = {
   home: { page: "home" },
-  team: { page: "home", section: "team" },
+  team: { page: "team" },
   about: { page: "project" },
   project: { page: "project" },
   workflow: { page: "project", section: "workflow" },

@@ -335,7 +335,10 @@ test("the short homepage leads with the team and public navigation opens the cor
   assert.equal(screen.getByRole("link", { name: "Open dashboard" }).getAttribute("href"), "#/dashboard/overview");
   fireEvent.click(within(nav).getByRole("link", { name: "Team" }));
   await screen.findByRole("heading", { name: "Meet the team" });
-  assert.equal(dom.window.document.activeElement?.id, "team");
+  assert.equal(dom.window.document.activeElement?.id, "main-content");
+  assert.equal(screen.queryByTitle("We are MEDIC — Project introduction"), null);
+  assert.ok(screen.getByRole("heading", { level: 1, name: "Meet the team" }));
+  assert.ok(within(screen.getByRole("contentinfo")).getByText("© 2027 MEDIC"));
   cleanup();
 });
 

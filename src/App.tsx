@@ -3,18 +3,19 @@ import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./components/ui/Primitives";
 import { project } from "./data/project";
 import { publicDestination, type PublicPage } from "./lib/publicRoutes";
-import Home from "./pages/Home";
+import Home, { Team } from "./pages/Home";
 import { ProjectPage, DemoPage, SponsorsPage } from "./pages/ProjectPages";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const titles: Record<PublicPage, string> = {
   home: "MEDIC — Aerial roadway inspection",
+  team: "Team — MEDIC",
   project: "The project — MEDIC",
   demo: "Inspection demo — MEDIC",
   sponsors: "Sponsors — MEDIC",
 };
 const navigation = [
-  { label: "Team", href: "#team", active: "team" },
+  { label: "Team", href: "#/team", active: "team" },
   { label: "Project", href: "#/project", active: "project" },
   { label: "Demo", href: "#/demo", active: "demo" },
   { label: "Sponsors", href: "#/sponsors", active: "sponsors" },
@@ -25,7 +26,6 @@ export default function App() {
   const previousHash = useRef(hash);
   const dashboard = /^#\/dashboard(?:\/|$)/.test(hash);
   const { page, section } = publicDestination(hash);
-  const current = section === "team" ? "team" : page;
 
   useEffect(() => {
     const update = () => setHash(window.location.hash);
@@ -70,7 +70,7 @@ export default function App() {
           <nav aria-label="Main navigation">
             {navigation.map(link => (
               <a key={link.href} href={link.href}
-                aria-current={current === link.active ? (current === "team" ? "location" : "page") : undefined}
+                aria-current={page === link.active ? "page" : undefined}
               >{link.label}</a>
             ))}
           </nav>
@@ -78,13 +78,14 @@ export default function App() {
       </header>
       <main id="main-content" className="public-main" tabIndex={-1}>
         {page === "home" && <Home />}
+        {page === "team" && <Team standalone />}
         {page === "project" && <ProjectPage />}
         {page === "demo" && <DemoPage />}
         {page === "sponsors" && <SponsorsPage />}
       </main>
       <footer className="public-footer">
         <div className="public-wrap public-footer-inner">
-          <span><strong>MEDIC</strong><span className="footer-dot" aria-hidden="true">·</span>Senior design {project.academicYear}</span>
+          <span><strong>© 2027 MEDIC</strong><span className="footer-dot" aria-hidden="true">·</span>Senior design {project.academicYear}</span>
           <a href={project.repositoryUrl}>Website source <ArrowUpRight size={15} aria-hidden="true" /></a>
         </div>
       </footer>
