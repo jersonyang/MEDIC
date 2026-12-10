@@ -164,8 +164,6 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
   .inspection-beam { opacity: .36; }
 }
 .people-section { border-top: 1px solid var(--rule); padding-block: clamp(21px, 2.2vw, 30px) 32px; }
-.team-page { padding-block: clamp(24px, 4vh, 48px); }
-.team-page > h1 { margin-bottom: clamp(20px, 3vh, 32px); }
 .people-section > h2 { margin-bottom: clamp(15px, 1.7vw, 23px); }
 .people-list, .workflow-list { list-style: none; padding: 0; margin: 0; }
 .people-list { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 24px 14px; }
@@ -332,4 +330,32 @@ html:has(.medic-site) { scroll-padding-top: 64px; scroll-behavior: auto; }
   .demo-examples .detection-image { grid-row: span 2; align-self: start; }
   .demo-examples .detection-controls { flex-wrap: wrap; align-content: start; gap: 10px; }
   .demo-examples .disclaimer { align-self: start; }
+}
+
+.team-page {
+  max-width: 1000px;
+  padding-block: clamp(16px, 2.7svh, 34px);
+}
+.team-intro {
+  text-align: center;
+  margin-bottom: clamp(18px, 2.8svh, 30px);
+}
+.team-intro h1 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+.team-intro p { margin: 9px auto 0; line-height: 1.45; text-wrap: balance; }
+.team-page .people-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+.team-page .person-photo img { aspect-ratio: 1; }
+.team-page .person-name { font-size: 1rem; margin-top: 6px; }
+.team-page .person-role { font-size: .8125rem; }
+
+@media (min-width: 680px) {
+  .team-page .people-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 2.2svh, 24px) clamp(16px, 1.8vw, 26px);
+    max-width: min(100%, 121svh);
+    margin-inline: auto;
+  }
+  .team-page .person-photo img { height: clamp(128px, 22svh, 234px); }
 }

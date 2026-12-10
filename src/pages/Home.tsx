@@ -29,10 +29,14 @@ export default function Home() {
 
 export function Team({ standalone = false }: { standalone?: boolean }) {
   const [selected, setSelected] = useState<TeamMember | null>(null);
-  const Heading = standalone ? "h1" : "h2";
   return (
     <section className={standalone ? "public-wrap team-page" : "people-section"} id="team" aria-labelledby="team-heading" tabIndex={-1}>
-      <Heading id="team-heading">Meet the team</Heading>
+      {standalone ? (
+        <div className="team-intro">
+          <h1 id="team-heading">Meet the team</h1>
+          <p>Six engineering students and two faculty members at Stevens Institute of Technology.</p>
+        </div>
+      ) : <h2 id="team-heading">Meet the team</h2>}
       <ul className="people-list">
         {team.map(person => (
           <li key={person.name}>
