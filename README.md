@@ -1,7 +1,11 @@
 # MEDIC
-
 Monitoring and Early Detection Infrastructure Crafter is a senior design project in aerial roadway inspection. This repository contains the public website and its interactive sample dashboard.
 
+## About Us
+<!-- Drag and drop your .mp4 file into the GitHub editor to generate this link -->
+https://github.com/user-attachments/assets/83ead4d6-2be3-424e-a146-2797eab5260c
+
+## Website Layout
 | Page | Contents |
 | --- | --- |
 | Home | Embedded “We are MEDIC” introduction and eight clickable team profiles |
