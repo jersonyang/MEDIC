@@ -45,3 +45,7 @@ Interactive tiles: https://tile.openstreetmap.org/{z}/{x}/{y}.png
 Attribution: © OpenStreetMap contributors. Policy: https://operations.osmfoundation.org/policies/tiles/
 
 Tiles load only for the visible interactive map and use normal browser caching. No offline tile archives are bundled. If loading fails, the local schematic displays the same synthetic records with interactive markers.
+
+### Homepage inspection photograph
+
+“Marked Pothole” by Crispin Cooper (Prosthetic Head), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marked_Pothole.jpg), is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The homepage serves a resized WebP with a responsive crop and an optional hand-drawn illustrative outline. The adapted photograph and outline are also distributed under CC BY-SA 4.0.

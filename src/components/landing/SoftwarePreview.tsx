@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Expand } from "lucide-react";
-import { Dialog } from "../ui/Primitives";
+import { Dialog, ExternalLink } from "../ui/Primitives";
 import DetectionPreview from "./DetectionPreview";
 import { asset } from "../../lib/inspectionData";
 import { project } from "../../data/project";
@@ -50,8 +50,8 @@ export default function SoftwarePreview() {
           </figure>
           <div className="demo-example-copy">
             <h2>{example.title}</h2><p>{example.text}</p>
-            <a className="public-link" href={project.detectionRepositoryUrl}>Detection software on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
-            {selected === "photos" && <p className="photo-attribution">Road imagery by Arya et al., <a href={`${project.detectionRepositoryUrl}/blob/main/docs/datasets.md`}>RDD2022</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>}
+            <ExternalLink className="public-link" href={project.detectionRepositoryUrl}>Detection software on GitHub <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>
+            {selected === "photos" && <p className="photo-attribution">Road imagery by Arya et al., <ExternalLink href={`${project.detectionRepositoryUrl}/blob/main/docs/datasets.md`}>RDD2022</ExternalLink> · <ExternalLink href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</ExternalLink></p>}
           </div>
           <Dialog open={expanded} onClose={() => setExpanded(false)} title={`${example.label} — recorded screenshot`} className="software-dialog">
             <img src={asset(`images/demo/${example.file}`)} alt={example.alt} /><p>{example.caption}</p>

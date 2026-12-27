@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Logo } from "./components/ui/Primitives";
+import { ExternalLink, Logo } from "./components/ui/Primitives";
 import { project } from "./data/project";
 import { publicDestination, type PublicPage } from "./lib/publicRoutes";
 import Home, { Team } from "./pages/Home";
@@ -86,7 +86,7 @@ export default function App() {
       <footer className="public-footer">
         <div className="public-wrap public-footer-inner">
           <span><strong>© 2027 MEDIC</strong><span className="footer-dot" aria-hidden="true">·</span>Senior design {project.academicYear}</span>
-          <a href={project.repositoryUrl}>Website source <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <ExternalLink href={project.repositoryUrl}>Website source <ArrowUpRight size={15} aria-hidden="true" /></ExternalLink>
         </div>
       </footer>
     </div>

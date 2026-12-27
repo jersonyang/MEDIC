@@ -29,12 +29,15 @@ export default function InspectionMap({
       scrollWheelZoom: false,
       zoomControl: true,
     });
+    instance.attributionControl.setPrefix(
+      '<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Leaflet</a>',
+    );
     map.current = instance;
     const tiles = L.tileLayer(
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          '&copy; <a target="_blank" rel="noopener noreferrer" title="Opens in a new tab" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
       },
     );

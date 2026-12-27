@@ -1,3 +1,4 @@
+import { ExternalLink } from "../components/ui/Primitives";
 import { useState } from "react";
 import { ArrowRight, Camera, ClipboardCheck, Plus, RotateCcw, ScanLine } from "lucide-react";
 import Architecture from "../components/architecture/Architecture";
@@ -83,17 +84,17 @@ export function SponsorsPage() {
       <div className="partner-pair">
         <article>
           <p className="partner-type">Industry sponsor</p>
-          <a className="partner-logo" href="https://www.l3harris.com/">
+          <ExternalLink className="partner-logo" href="https://www.l3harris.com/">
             <img src={asset("images/partners/l3harris.svg")} alt="L3Harris Technologies" width="270" />
-          </a>
+          </ExternalLink>
           <h2>L3Harris Technologies</h2>
           <p>L3Harris approved <strong>$2,000</strong> for MEDIC through the Senior Design Mentor Program and plans to provide technical mentorship and design reviews.</p>
         </article>
         <article>
           <p className="partner-type">Academic sponsor</p>
-          <a className="partner-logo" href="https://www.stevens.edu/school-engineering-science/departments/electrical-computer-engineering">
+          <ExternalLink className="partner-logo" href="https://www.stevens.edu/school-engineering-science/departments/electrical-computer-engineering">
             <img src={asset("images/partners/stevens.png")} alt="Stevens Institute of Technology" width="126" />
-          </a>
+          </ExternalLink>
           <h2>Stevens Institute of Technology</h2>
           <p>The Department of Electrical and Computer Engineering sponsors MEDIC. Professor Hong Man advises the project, and Professor Kevin Lu teaches the senior design course.</p>
         </article>

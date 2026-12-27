@@ -5,6 +5,8 @@ export interface TeamMember {
   role: string;
   major?: string;
   photo: string;
+  portraitScale?: number;
+  linkedin?: string;
   bio: string;
   work?: { label: string; href: string };
 }
@@ -12,6 +14,8 @@ export interface TeamMember {
 export const team: TeamMember[] = [
   {
     name: "Joshua An",
+    portraitScale: 1.25,
+    linkedin: "https://www.linkedin.com/in/joshua-m-an",
     role: "Faculty Liaison",
     major: "Computer Engineering",
     photo: "images/team/joshua-an.jpg",
@@ -19,6 +23,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Jacoby Blanke",
+    linkedin: "https://www.linkedin.com/in/jacoby-blanke-a67462225/",
     role: "Sponsor Outreach",
     major: "Computer Engineering",
     photo: "images/team/jacoby-blanke.png",
@@ -26,6 +31,8 @@ export const team: TeamMember[] = [
   },
   {
     name: "Shaun George",
+    linkedin: "https://www.linkedin.com/in/shaun-george-bb8977284/",
+    portraitScale: 1.12,
     role: "Hardware Research",
     major: "Computer Engineering",
     photo: "images/team/shaun-george.jpg",
@@ -33,6 +40,8 @@ export const team: TeamMember[] = [
   },
   {
     name: "Tyler Kometani",
+    portraitScale: 1.1,
+    linkedin: "https://www.linkedin.com/in/tyler-kometani-47664233b",
     role: "Lead Engineer",
     major: "Electrical Engineering",
     photo: "images/team/tyler-kometani.jpg",
@@ -40,6 +49,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Marvin Mody",
+    linkedin: "https://www.linkedin.com/in/marvinrm",
     role: "Lead Developer",
     major: "Computer Engineering",
     photo: "images/team/marvin-mody.png",
@@ -48,11 +58,12 @@ export const team: TeamMember[] = [
   },
   {
     name: "Jerson Yang",
+    linkedin: "https://www.linkedin.com/in/jersonyang/",
+    portraitScale: 1.19,
     role: "Project Manager",
     major: "Computer Engineering",
     photo: "images/team/jerson-yang.jpg",
     bio: "Jerson coordinates hardware and software work, manages the schedule and defines what MEDIC will demonstrate at the Senior Design Expo. He plans to verify manufactured parts and check how accurately GPS locates each finding.",
-    work: { label: "Explore the website source", href: project.repositoryUrl },
   },
   {
     name: "Professor Hong Man",

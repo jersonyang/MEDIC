@@ -312,10 +312,21 @@ test("the short homepage leads with the team and public navigation opens the cor
     fireEvent.click(within(profile).getByRole("button", { name: "Close dialog" }));
     assert.equal(profile.hasAttribute("open"), false);
   }
+  const toggle = screen.getByRole("button", { name: "Show detection" });
+  fireEvent.click(toggle);
+  assert.ok(screen.getByRole("button", { name: "Hide detection" }));
+  assert.ok(screen.getByText("Possible pothole"));
+  fireEvent.click(toggle);
+  assert.equal(screen.queryByText("Possible pothole"), null);
+  assert.equal(screen.getByRole("link", { name: "Explore the inspection map" }).getAttribute("href"), "#/dashboard/map");
+  assert.equal(screen.queryByTitle("We are MEDIC — Project introduction"), null);
+  fireEvent.click(screen.getByRole("button", { name: "Watch the team intro" }));
   const intro = screen.getByTitle("We are MEDIC — Project introduction");
   assert.equal(intro.tagName, "IFRAME");
   assert.equal(intro.getAttribute("src"), "https://www.youtube-nocookie.com/embed/rUDBolXaTe8?playsinline=1");
   assert.ok(intro.hasAttribute("allowfullscreen"));
+  fireEvent.click(within(screen.getByRole("dialog", { name: "We are MEDIC" })).getByRole("button", { name: "Close dialog" }));
+  assert.equal(intro.isConnected, false);
   fireEvent.click(within(nav).getByRole("link", { name: "Sponsors" }));
   await screen.findByRole("heading", { name: "Sponsors" });
   assert.ok(screen.getByRole("img", { name: "L3Harris Technologies" }));

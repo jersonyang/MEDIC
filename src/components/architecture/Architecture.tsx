@@ -1,3 +1,4 @@
+import { ExternalLink } from "../ui/Primitives";
 import { useState } from "react";
 import {
   ArrowDown,
@@ -69,7 +70,7 @@ export default function Architecture() {
           <span className="tag">PLATFORM IN DEVELOPMENT</span>
           <div className="architecture-divider" />
           <h4>Explore the implementation</h4>
-          <a className="text-link" href={project.detectionRepositoryUrl} target="_blank" rel="noreferrer">Detection software repository</a>
+          <ExternalLink className="text-link" href={project.detectionRepositoryUrl}>Detection software repository</ExternalLink>
           {project.diagrams.length ? (
             project.diagrams.map((d) => (
               <a className="text-link" href={asset(d.file)} key={d.file}>

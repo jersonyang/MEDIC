@@ -1,6 +1,14 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { motion } from "framer-motion";
+
+export function ExternalLink({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a {...props} target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
+      {children}<span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (

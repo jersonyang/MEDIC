@@ -10,6 +10,10 @@ import "./styles/global.css";
 import "./styles/public.css";
 import App from "./App";
 
+if (import.meta.env.VITE_MEDIC_ANALYTICS === "true") {
+  void import("@vercel/analytics").then(({ inject }) => inject());
+}
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <MotionConfig reducedMotion="user">
